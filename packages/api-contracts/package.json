@@ -1,0 +1,6 @@
+{
+  "name": "@praxia/api-contracts",
+  "version": "0.1.0-phase1",
+  "private": true,
+  "description": "OpenAPI-derived contract definitions and request/response schemas shared between apps/backend and apps/frontend"
+}

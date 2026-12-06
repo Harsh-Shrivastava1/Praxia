@@ -1,0 +1,28 @@
+{
+  "name": "praxia-monorepo",
+  "version": "0.1.0-phase1",
+  "private": true,
+  "description": "Praxia — Enterprise Information Intelligence, Analytics & Workflow Automation SaaS Platform (Phase 1 Foundation)",
+  "workspaces": [
+    "apps/frontend",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace=@praxia/web run dev",
+    "build:web": "npm --workspace=@praxia/web run build",
+    "lint:web": "npm --workspace=@praxia/web run lint",
+    "typecheck:web": "npm --workspace=@praxia/web run typecheck",
+    "dev:api": "apps\\backend\\.venv\\Scripts\\python.exe -m uvicorn app.main:app --app-dir apps/backend --reload --loop app.core.runtime:selector_loop_factory --host 127.0.0.1 --port 8000",
+    "test:api": "cd apps/backend && .venv\\Scripts\\python.exe -m pytest -v",
+    "lint:api": "cd apps/backend && .venv\\Scripts\\python.exe -m ruff check app tests",
+    "typecheck:api": "cd apps/backend && .venv\\Scripts\\python.exe -m mypy app",
+    "format:check": "prettier --check \"apps/frontend/**/*.{ts,tsx,js,jsx,json,css}\" \"packages/**/*.{ts,json}\""
+  },
+  "devDependencies": {
+    "prettier": "^3.4.2"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  }
+}

@@ -1,0 +1,86 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+.pnpm-store/
+
+# Python environments & caches
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyrefly/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Build, bundle & compiler caches
+dist/
+build/
+.vite/
+.turbo/
+.cache/
+.eslintcache
+*.tsbuildinfo
+apps/frontend/dist/
+apps/frontend/.vite/
+
+# Environment & Secrets (NEVER commit real secrets)
+.env
+.env.*
+!.env.example
+!.env.*.example
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.*.example
+!**/.env.production.example
+!**/.env.test.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.jks
+*credentials*.json
+*service-account*.json
+.secrets*
+secrets/
+
+# Logs & temporary files
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+tmp/
+temp/
+
+# IDEs & Editors
+.vscode/
+.idea/
+.vs/
+*.swp
+*.swo
+*~
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local runtime uploads, storage & databases
+uploads/
+storage/
+.test_storage/
+.test_praxia.db*
+*.db
+*.sqlite
+*.sqlite3
+dump.rdb

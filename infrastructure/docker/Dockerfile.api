@@ -1,0 +1,30 @@
+# ==============================================================================
+# PRAXIA BACKEND API & WORKER — DOCKERFILE TEMPLATE (PHASE 1 FOUNDATION)
+# ==============================================================================
+# Phase 1 Notice: Template only. Requires Phase 2+ `apps/backend` source code.
+
+FROM python:3.13-slim AS base
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+WORKDIR /app
+
+# System dependencies planned for OCR / PDF / Postgres client support (Phase 4+)
+# RUN apt-get update && apt-get install -y --no-install-recommends \
+#     tesseract-ocr libpq-dev && rm -rf /var/lib/apt/lists/*
+
+COPY apps/backend/pyproject.toml apps/backend/requirements.txt ./apps/backend/
+
+# Phase 2+: Install dependencies via pip or uv inside virtual environment
+# RUN pip install --upgrade pip && pip install -e "./apps/backend"
+
+COPY apps/backend ./apps/backend
+
+WORKDIR /app/apps/backend
+
+EXPOSE 8000
+
+# Default API command (override in compose for Celery worker)
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

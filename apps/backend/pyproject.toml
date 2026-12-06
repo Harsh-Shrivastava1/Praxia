@@ -1,0 +1,139 @@
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "praxia-api"
+version = "0.2.0"
+description = "Praxia Enterprise SaaS modular monolith API, AI orchestration, and processing service"
+requires-python = ">=3.13"
+dependencies = [
+    # Core API & Validation
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.34.0",
+    "pydantic[email]>=2.10.0",
+    "pydantic-settings>=2.7.0",
+    # Database & Migrations (Supabase PostgreSQL target + local isolated SQLite test adapter)
+    "sqlalchemy[asyncio]>=2.0.36",
+    "alembic>=1.14.0",
+    "psycopg[binary]>=3.2.0",
+    "pgvector>=0.3.6",
+    "aiosqlite>=0.20.0",
+    # Security, Auth & HTTP Client
+    "argon2-cffi>=23.1.0",
+    "pyjwt[crypto]>=2.10.0",
+    "httpx>=0.28.0",
+    "python-multipart>=0.0.20",
+    # AI Orchestration & Provider Integrations (Groq initial provider)
+    "groq>=0.13.0",
+    "langgraph>=0.2.60",
+    "langchain-core>=0.3.28",
+    # Background Workers & Scheduling
+    "celery>=5.4.0",
+    "redis>=5.2.0",
+    "apscheduler>=3.11.0",
+    # Document Ingestion, OCR & Data Analytics
+    "pymupdf>=1.25.0",
+    "python-docx>=1.1.2",
+    "openpyxl>=3.1.5",
+    "pytesseract>=0.3.13",
+    "pillow>=11.0.0",
+    "pandas>=2.2.3",
+    "numpy>=2.2.0",
+    "scikit-learn>=1.6.0",
+    "duckdb>=1.1.3",
+]
+
+[project.optional-dependencies]
+embeddings-local = [
+    "sentence-transformers>=3.3.0",
+]
+observability = [
+    "sentry-sdk[fastapi]>=2.19.0",
+    "opentelemetry-api>=1.29.0",
+    "opentelemetry-sdk>=1.29.0",
+    "opentelemetry-instrumentation-fastapi>=0.50b0",
+]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.25.0",
+    "ruff>=0.8.4",
+    "mypy>=1.14.0",
+]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+src = ["app", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "W",
+    "F",
+    "I",
+    "B",
+    "UP",
+    "N",
+    "ASYNC",
+    "S",
+]
+ignore = [
+    "S101",
+    "B008",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101", "S105", "S106"]
+"alembic/**/*.py" = ["I"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = [
+    "celery",
+    "celery.*",
+    "openpyxl",
+    "openpyxl.*",
+    "pandas",
+    "pandas.*",
+    "pgvector",
+    "pgvector.*",
+    "pymupdf",
+    "pymupdf.*",
+    "pytesseract",
+    "pytesseract.*",
+]
+ignore_missing_imports = true
+follow_untyped_imports = true
+
+[[tool.mypy.overrides]]
+module = ["app.processing.*", "app.workers.*"]
+disallow_untyped_calls = false
+disallow_untyped_decorators = false
+disable_error_code = ["attr-defined"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "app/tests"]
+asyncio_mode = "auto"
+python_files = ["test_*.py"]
+
+[tool.pyrefly]
+project-includes = ["app", "tests", "alembic"]
+search-path = ["."]
+python-interpreter-path = ".venv/Scripts/python.exe"
+python-version = "3.14"
+
+[tool.pyrefly.errors]
+unnecessary-type-conversion = false
+untyped-import = false

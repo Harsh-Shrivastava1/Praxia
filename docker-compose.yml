@@ -1,0 +1,105 @@
+# ==============================================================================
+# PRAXIA — DOCKER COMPOSE CONFIGURATION (PHASE 3 FULL-STACK)
+# ==============================================================================
+# Modular-monolith local container topology:
+#   - api:      FastAPI modular monolith (connects to Supabase PostgreSQL by default)
+#   - worker:   Celery background worker (document ingestion, workflows, reports)
+#   - redis:    Message broker, rate-limit cache, and WebSocket pub/sub
+#   - web:      React 19 + Vite frontend development server
+#   - postgres: Optional isolated local pgvector database (`--profile local-db`)
+#
+# Primary Production Target: PostgreSQL hosted on Supabase (configure DATABASE_URL
+# in apps/backend/.env). Never run local test migrations against production Supabase.
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: praxia-local-pg
+    environment:
+      POSTGRES_USER: ${LOCAL_PG_USER:-praxia}
+      POSTGRES_PASSWORD: ${LOCAL_PG_PASSWORD:-praxia_local_dev}
+      POSTGRES_DB: ${LOCAL_PG_DB:-praxia_dev}
+    ports:
+      - "${LOCAL_PG_PORT:-5432}:5432"
+    volumes:
+      - praxia_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${LOCAL_PG_USER:-praxia} -d ${LOCAL_PG_DB:-praxia_dev}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    profiles:
+      - local-db
+    restart: unless-stopped
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: praxia-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - praxia_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.api
+    container_name: praxia-api
+    env_file:
+      - ./apps/backend/.env
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+    ports:
+      - "${API_PORT:-8000}:8000"
+    volumes:
+      - ./apps/backend:/app/apps/backend
+    depends_on:
+      redis:
+        condition: service_healthy
+    profiles:
+      - app
+
+  worker:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.api
+    container_name: praxia-worker
+    command: ["celery", "-A", "app.workers.celery_app", "worker", "--loglevel=info"]
+    env_file:
+      - ./apps/backend/.env
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+    volumes:
+      - ./apps/backend:/app/apps/backend
+    depends_on:
+      redis:
+        condition: service_healthy
+    profiles:
+      - app
+
+  web:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.web
+    container_name: praxia-web
+    env_file:
+      - ./apps/frontend/.env
+    ports:
+      - "${WEB_PORT:-5173}:5173"
+    volumes:
+      - ./apps/frontend:/app/apps/frontend
+      - /app/apps/frontend/node_modules
+    depends_on:
+      - api
+    profiles:
+      - app
+
+volumes:
+  praxia_redis_data:
+  praxia_pg_data:

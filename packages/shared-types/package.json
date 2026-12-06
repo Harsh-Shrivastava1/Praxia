@@ -1,0 +1,6 @@
+{
+  "name": "@praxia/shared-types",
+  "version": "0.1.0-phase1",
+  "private": true,
+  "description": "Shared domain TypeScript types, enums, and pagination/error interfaces for Praxia"
+}
