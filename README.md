@@ -16,7 +16,6 @@
 8. [How to Use](#8-how-to-use)
 9. [Important Information](#9-important-information)
 10. [License and Usage Restrictions](#10-license-and-usage-restrictions)
-11. [Repository Information](#11-repository-information)
 
 ---
 
