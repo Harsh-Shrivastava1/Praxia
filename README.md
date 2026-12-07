@@ -2,8 +2,6 @@
 
 **Praxia** is a modular web workspace for managing documents, analyzing structured data, conducting research, running AI agents, automating workflows, and generating exportable business reports in one place.
 
-**Repository:** https://github.com/Harsh-Shrivastava1/Praxia
-
 ---
 
 ## Table of Contents
@@ -191,7 +189,7 @@ cp apps/frontend/.env.example apps/frontend/.env
 
 Run these in two separate terminals from the repository root (`Praxia/`):
 
-**Terminal 1 — Backend API (`http://127.0.0.1:8000`):**
+**Terminal 1 — Backend API :**
 ```powershell
 # Windows (runs Uvicorn with selector_loop_factory for async psycopg)
 npm run dev:api
@@ -201,7 +199,7 @@ npm run dev:api
 cd apps/backend && .venv/bin/uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-**Terminal 2 — Frontend App (`http://localhost:5173`):**
+**Terminal 2 — Frontend App:**
 ```bash
 npm run dev:web
 ```
@@ -257,21 +255,7 @@ Backend secrets must stay in `apps/backend/.env` or server deployment secrets an
 
 ## 10. License and Usage Restrictions
 
-No license has been specified yet. All rights are reserved by the project owner. You may view the source code, but copying, modifying, redistributing, or using it in other projects is not permitted without explicit permission.
+All rights are reserved by the project owner. You may view the source code, but copying, modifying, redistributing, or using it in other projects is not permitted without explicit permission.
 
 ---
 
-## 11. Repository Information
-
-- **Project Name:** Praxia
-- **Repository URL:** https://github.com/Harsh-Shrivastava1/Praxia
-- **Development Status:** Active local full-stack implementation; production cloud provisioning pending.
-- **Verification & Contribution Commands:**
-  ```bash
-  npm run typecheck:web
-  npm run lint:web
-  npm run build:web
-  npm run typecheck:api
-  npm run test:api
-  ```
-  Contributors should review [`docs/development/CONTRIBUTING.md`](docs/development/CONTRIBUTING.md) and always verify that no real `.env` files or secrets are staged before opening a pull request.
