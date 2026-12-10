@@ -146,20 +146,36 @@ export default function SettingsPage() {
         badge="Account & Preferences"
       />
 
-      <Tabs defaultValue="profile" className="space-y-4">
-        <TabsList className="flex h-auto flex-wrap justify-start gap-1">
-          <TabsTrigger value="profile">Profile</TabsTrigger>
-          <TabsTrigger value="account">Account</TabsTrigger>
-          <TabsTrigger value="workspace">Workspace</TabsTrigger>
-          <TabsTrigger value="members">Members & Permissions</TabsTrigger>
-          <TabsTrigger value="appearance">Appearance</TabsTrigger>
-          <TabsTrigger value="notifications">Notifications</TabsTrigger>
-          <TabsTrigger value="ai">AI Preferences</TabsTrigger>
-          <TabsTrigger value="usage">Usage</TabsTrigger>
+      <Tabs defaultValue="profile" className="mx-auto w-full max-w-4xl space-y-5 pt-2">
+        <TabsList className="flex h-auto w-full flex-wrap justify-between gap-1 p-1">
+          <TabsTrigger value="profile" className="flex-1">
+            Profile
+          </TabsTrigger>
+          <TabsTrigger value="account" className="flex-1">
+            Account
+          </TabsTrigger>
+          <TabsTrigger value="workspace" className="flex-1">
+            Workspace
+          </TabsTrigger>
+          <TabsTrigger value="members" className="flex-1">
+            Members &amp; Permissions
+          </TabsTrigger>
+          <TabsTrigger value="appearance" className="flex-1">
+            Appearance
+          </TabsTrigger>
+          <TabsTrigger value="notifications" className="flex-1">
+            Notifications
+          </TabsTrigger>
+          <TabsTrigger value="ai" className="flex-1">
+            AI Preferences
+          </TabsTrigger>
+          <TabsTrigger value="usage" className="flex-1">
+            Usage
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="profile">
-          <Card className="max-w-xl border-border shadow-none">
+          <Card className="w-full border-border shadow-none">
             <CardHeader>
               <CardTitle className="text-base">Personal Profile</CardTitle>
               <CardDescription className="text-xs">
@@ -198,7 +214,7 @@ export default function SettingsPage() {
                       setTimezone(v);
                     }}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger className="w-full">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -224,7 +240,7 @@ export default function SettingsPage() {
         </TabsContent>
 
         <TabsContent value="account">
-          <Card className="max-w-xl border-border shadow-none">
+          <Card className="w-full border-border shadow-none">
             <CardHeader>
               <CardTitle className="text-base">Account & Authentication</CardTitle>
               <CardDescription className="text-xs">
@@ -237,7 +253,9 @@ export default function SettingsPage() {
                   <KeyRound className="size-4 text-muted-foreground" />
                   <div>
                     <div className="font-medium">Password Management</div>
-                    <div className="text-muted-foreground">Argon2id password hashing and token recovery</div>
+                    <div className="text-muted-foreground">
+                      Argon2id password hashing and token recovery
+                    </div>
                   </div>
                 </div>
                 <Button
@@ -253,13 +271,17 @@ export default function SettingsPage() {
               <div className="flex items-center justify-between rounded-md border border-border p-3">
                 <div>
                   <div className="font-medium">Google OAuth</div>
-                  <div className="text-muted-foreground">Optional OAuth provider (not linked in local session)</div>
+                  <div className="text-muted-foreground">
+                    Optional OAuth provider (not linked in local session)
+                  </div>
                 </div>
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={() => {
-                    toast.info("Google OAuth client credentials are not configured in this environment.");
+                    toast.info(
+                      "Google OAuth client credentials are not configured in this environment.",
+                    );
                   }}
                 >
                   Connect Google
@@ -270,7 +292,7 @@ export default function SettingsPage() {
         </TabsContent>
 
         <TabsContent value="workspace">
-          <Card className="max-w-xl border-border shadow-none">
+          <Card className="w-full border-border shadow-none">
             <CardHeader>
               <CardTitle className="text-base">Active Workspace Summary</CardTitle>
               <CardDescription className="text-xs">
@@ -288,7 +310,7 @@ export default function SettingsPage() {
         </TabsContent>
 
         <TabsContent value="members">
-          <Card className="max-w-xl border-border shadow-none">
+          <Card className="w-full border-border shadow-none">
             <CardHeader>
               <CardTitle className="text-base">Members & Permissions</CardTitle>
               <CardDescription className="text-xs">
@@ -306,7 +328,7 @@ export default function SettingsPage() {
         </TabsContent>
 
         <TabsContent value="appearance">
-          <Card className="max-w-xl border-border shadow-none">
+          <Card className="w-full border-border shadow-none">
             <CardHeader>
               <CardTitle className="text-base">Appearance</CardTitle>
               <CardDescription className="text-xs">
@@ -319,7 +341,9 @@ export default function SettingsPage() {
                   <Sun className="size-4 text-primary" />
                   <div>
                     <div className="font-semibold text-foreground">Praxia Light Theme</div>
-                    <div className="text-muted-foreground">High-contrast neutral enterprise palette</div>
+                    <div className="text-muted-foreground">
+                      High-contrast neutral enterprise palette
+                    </div>
                   </div>
                 </div>
                 <Badge>Active</Badge>
@@ -327,7 +351,9 @@ export default function SettingsPage() {
               <div className="flex items-center justify-between rounded-md border border-border p-3">
                 <div>
                   <div className="font-medium">Show Sample / Demo Indicators</div>
-                  <div className="text-muted-foreground">Highlight illustrative sample badges across modules</div>
+                  <div className="text-muted-foreground">
+                    Highlight illustrative sample badges across modules
+                  </div>
                 </div>
                 <Switch
                   checked={prefs.appearance.showSampleBadges}
@@ -341,7 +367,7 @@ export default function SettingsPage() {
         </TabsContent>
 
         <TabsContent value="notifications">
-          <Card className="max-w-xl border-border shadow-none">
+          <Card className="w-full border-border shadow-none">
             <CardHeader>
               <CardTitle className="text-base">Notification Preferences</CardTitle>
             </CardHeader>
@@ -349,7 +375,9 @@ export default function SettingsPage() {
               <div className="flex items-center justify-between rounded border border-border p-3">
                 <div>
                   <div className="font-medium">Email Notifications</div>
-                  <div className="text-muted-foreground">Invitations, approvals, and scheduled report digests</div>
+                  <div className="text-muted-foreground">
+                    Invitations, approvals, and scheduled report digests
+                  </div>
                 </div>
                 <Switch
                   checked={prefs.notifications.emailAlerts}
@@ -361,7 +389,9 @@ export default function SettingsPage() {
               <div className="flex items-center justify-between rounded border border-border p-3">
                 <div>
                   <div className="font-medium">In-App Notifications</div>
-                  <div className="text-muted-foreground">Document indexing, agent completions, and mentions</div>
+                  <div className="text-muted-foreground">
+                    Document indexing, agent completions, and mentions
+                  </div>
                 </div>
                 <Switch
                   checked={prefs.notifications.inAppAlerts}
@@ -373,7 +403,9 @@ export default function SettingsPage() {
               <div className="flex items-center justify-between rounded border border-border p-3">
                 <div>
                   <div className="font-medium">Workflow Failure Alerts Only</div>
-                  <div className="text-muted-foreground">Suppress routine workflow completion notices</div>
+                  <div className="text-muted-foreground">
+                    Suppress routine workflow completion notices
+                  </div>
                 </div>
                 <Switch
                   checked={prefs.notifications.workflowFailuresOnly}
@@ -387,18 +419,20 @@ export default function SettingsPage() {
         </TabsContent>
 
         <TabsContent value="ai">
-          <Card className="max-w-xl border-border shadow-none">
+          <Card className="w-full border-border shadow-none">
             <CardHeader>
               <CardTitle className="text-base">AI Preferences</CardTitle>
               <CardDescription className="text-xs">
-                Select default logical model preferences. API credentials are stored strictly server-side and never in the browser.
+                Select default logical model preferences. API credentials are stored strictly
+                server-side and never in the browser.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4 text-xs">
               <div className="flex items-start gap-2 rounded-md border border-border bg-muted/40 p-2.5 text-muted-foreground">
                 <ShieldAlert className="mt-0.5 size-4 shrink-0 text-amber-600" />
                 <span>
-                  Security rule: Provider API keys (`GROQ_API_KEY`) live exclusively on `apps/backend/.env` and are never exposed in the browser.
+                  Security rule: Provider API keys (`GROQ_API_KEY`) live exclusively on
+                  `apps/backend/.env` and are never exposed in the browser.
                 </span>
               </div>
 
@@ -413,7 +447,7 @@ export default function SettingsPage() {
                       >
                         {aiProviderStatus?.ready
                           ? "Ready"
-                          : aiProviderStatus?.connectivity_status ?? "Checking"}
+                          : (aiProviderStatus?.connectivity_status ?? "Checking")}
                       </Badge>
                     </div>
                     <div className="text-[11px] text-muted-foreground">
@@ -480,7 +514,7 @@ export default function SettingsPage() {
                       prefsMutation.mutate({ ai: { defaultProvider: val as AIProviderId } });
                     }}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger className="w-full">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -498,7 +532,7 @@ export default function SettingsPage() {
                       });
                     }}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger className="w-full">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -513,7 +547,7 @@ export default function SettingsPage() {
         </TabsContent>
 
         <TabsContent value="usage">
-          <Card className="max-w-xl border-border shadow-none">
+          <Card className="w-full border-border shadow-none">
             <CardHeader>
               <div className="flex items-center justify-between">
                 <CardTitle className="text-base">Workspace Usage</CardTitle>
@@ -548,7 +582,8 @@ export default function SettingsPage() {
                     <div className="flex justify-between">
                       <span>AI Token Consumption</span>
                       <span className="font-medium tabular-nums">
-                        {formatNumber(usage.aiTokensUsed, 0)} / {formatNumber(usage.aiTokensLimit, 0)}
+                        {formatNumber(usage.aiTokensUsed, 0)} /{" "}
+                        {formatNumber(usage.aiTokensLimit, 0)}
                       </span>
                     </div>
                     <Progress

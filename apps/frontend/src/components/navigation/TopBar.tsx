@@ -1,9 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Bell, FolderKanban, LogOut, Menu, Search, Settings, Sparkles, X } from "lucide-react";
+import { Bell, FolderKanban, LogOut, Menu, Search, Settings, X } from "lucide-react";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { toast } from "sonner";
-import { GlobalCreateMenu } from "@/components/navigation/GlobalCreateMenu";
 import { GlobalSearchDialog } from "@/components/navigation/GlobalSearchDialog";
 import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -33,7 +32,6 @@ export function TopBar() {
   const breadcrumbs = useResolvedBreadcrumbs();
 
   const setMobileSidebarOpen = useAppStore((s) => s.setMobileSidebarOpen);
-  const setAssistantDrawerOpen = useAppStore((s) => s.setAssistantDrawerOpen);
   const isAuthenticated = useAppStore((s) => s.isAuthenticated);
   const clearAuthSession = useAppStore((s) => s.clearAuthSession);
 
@@ -114,8 +112,6 @@ export function TopBar() {
         </div>
 
         <div className="flex items-center gap-1.5 sm:gap-2">
-          <GlobalCreateMenu />
-
           <Button
             variant="outline"
             size="sm"
@@ -127,19 +123,6 @@ export function TopBar() {
           >
             <Search className="size-3.5" />
             <span className="hidden lg:inline">Search...</span>
-          </Button>
-
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => {
-              setAssistantDrawerOpen(true);
-            }}
-            className="h-8 gap-1.5 border-primary/25 bg-primary/5 px-2.5 text-xs font-medium text-primary hover:bg-primary/10"
-            aria-label="Open Ask Praxia AI assistant"
-          >
-            <Sparkles className="size-3.5" />
-            <span className="hidden sm:inline">Ask AI</span>
           </Button>
 
           <Popover>

@@ -195,9 +195,7 @@ export function DatasetUploadDialog({
             : "Dataset upload failed.";
       setQueue((prev) =>
         prev.map((q) =>
-          q.localId === item.localId
-            ? { ...q, status: "failed", progress: 0, error: msg }
-            : q,
+          q.localId === item.localId ? { ...q, status: "failed", progress: 0, error: msg } : q,
         ),
       );
       return null;
@@ -238,17 +236,18 @@ export function DatasetUploadDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto">
-        <DialogHeader>
-          <DialogTitle>Upload Datasets</DialogTitle>
-          <DialogDescription>
-            Supports CSV, TSV, Excel (.xlsx/.xlsm/.xls), JSON, JSONL, Parquet, XML, SQLite (.sqlite/.db), SQL dumps, PDF/DOCX tables, and structured TXT.
+      <DialogContent className="max-h-[90vh] gap-5 overflow-y-auto p-6 sm:max-w-2xl sm:p-7">
+        <DialogHeader className="space-y-1.5 text-left">
+          <DialogTitle className="text-lg">Upload Datasets</DialogTitle>
+          <DialogDescription className="text-xs leading-relaxed">
+            Supports CSV, TSV, Excel (.xlsx/.xlsm/.xls), JSON, JSONL, Parquet, XML, SQLite
+            (.sqlite/.db), SQL dumps, PDF/DOCX tables, and structured TXT.
           </DialogDescription>
         </DialogHeader>
 
-        <div className="space-y-4 py-1 text-xs">
+        <div className="space-y-5 py-1 text-xs">
           {showLockedChip && selectedProject ? (
-            <div className="flex items-center justify-between rounded-md border border-border bg-muted/40 px-3 py-2">
+            <div className="flex items-center justify-between rounded-lg border border-border bg-muted/40 px-3.5 py-2.5">
               <span className="flex items-center gap-2">
                 <FolderKanban className="size-3.5 text-primary" />
                 <span>
@@ -266,10 +265,10 @@ export function DatasetUploadDialog({
               </button>
             </div>
           ) : (
-            <div className="space-y-1.5">
-              <label className="text-xs font-medium">Project</label>
+            <div className="space-y-2">
+              <label className="block text-xs font-medium text-foreground">Project</label>
               <Select value={projectId} onValueChange={setProjectId}>
-                <SelectTrigger className="h-9 text-xs">
+                <SelectTrigger className="h-9 w-full text-xs">
                   <SelectValue placeholder="Select project" />
                 </SelectTrigger>
                 <SelectContent>
@@ -299,14 +298,17 @@ export function DatasetUploadDialog({
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") inputRef.current?.click();
             }}
-            className="flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-border bg-muted/20 p-5 text-center hover:bg-muted/40"
+            className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-border bg-muted/20 px-6 py-8 text-center transition-colors hover:border-primary/40 hover:bg-muted/40"
           >
-            <UploadCloud className="size-7 text-muted-foreground" />
-            <p className="mt-2 text-sm font-medium text-foreground">
+            <div className="flex size-11 items-center justify-center rounded-full bg-primary/10 text-primary">
+              <UploadCloud className="size-5" />
+            </div>
+            <p className="mt-3 text-sm font-medium text-foreground">
               Drop one or more datasets here, or click to browse
             </p>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">
-              Max 25 MB per file · Automatic schema detection, semantic roles, quality scoring &amp; DuckDB indexing
+            <p className="mt-1.5 max-w-md text-[11px] leading-relaxed text-muted-foreground">
+              Max 25 MB per file · Automatic schema detection, semantic roles, quality scoring &amp;
+              DuckDB indexing
             </p>
             <input
               ref={inputRef}
@@ -321,16 +323,18 @@ export function DatasetUploadDialog({
             />
           </div>
 
-          <div className="space-y-1">
-            <label className="text-xs font-medium">Description / context (optional)</label>
+          <div className="space-y-2">
+            <label className="block text-xs font-medium text-foreground">
+              Description / context (optional)
+            </label>
             <Textarea
-              rows={2}
+              rows={3}
               value={description}
               onChange={(e) => {
                 setDescription(e.target.value);
               }}
               placeholder="e.g., FY2024–2026 regional retail sales transactions and return rates"
-              className="text-xs"
+              className="py-2.5 text-xs"
             />
           </div>
 
@@ -375,7 +379,10 @@ export function DatasetUploadDialog({
                           status={item.status === "uploading" ? "processing" : item.status}
                           label={item.status}
                         />
-                        {item.status === "failed" && ALLOWED_DATASET_EXTS.has(item.ext) && item.file.size > 0 && item.file.size <= MAX_SIZE_BYTES ? (
+                        {item.status === "failed" &&
+                        ALLOWED_DATASET_EXTS.has(item.ext) &&
+                        item.file.size > 0 &&
+                        item.file.size <= MAX_SIZE_BYTES ? (
                           <Button
                             type="button"
                             variant="outline"
@@ -419,12 +426,15 @@ export function DatasetUploadDialog({
                       </div>
                     </div>
 
-                    {item.status === "uploading" ? <Progress value={item.progress} className="h-1.5" /> : null}
+                    {item.status === "uploading" ? (
+                      <Progress value={item.progress} className="h-1.5" />
+                    ) : null}
                     {item.status === "ready" ? (
                       <div className="flex items-center gap-1 text-[11px] text-emerald-700">
                         <CheckCircle2 className="size-3" />
                         <span>
-                          Validated &amp; profiled ({item.rowCount?.toLocaleString()} rows × {item.columnCount} columns)
+                          Validated &amp; profiled ({item.rowCount?.toLocaleString()} rows ×{" "}
+                          {item.columnCount} columns)
                         </span>
                       </div>
                     ) : null}
@@ -441,7 +451,7 @@ export function DatasetUploadDialog({
           ) : null}
         </div>
 
-        <DialogFooter>
+        <DialogFooter className="gap-2.5 pt-2">
           <Button
             variant="outline"
             onClick={() => {

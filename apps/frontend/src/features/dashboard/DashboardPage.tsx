@@ -19,6 +19,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { toast } from "sonner";
 import { ActivityTimeline } from "@/components/shared/ActivityTimeline";
+import { GlobalCreateMenu } from "@/components/navigation/GlobalCreateMenu";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { EmptyState, ErrorState, LoadingState } from "@/components/shared/StateBlocks";
 import { StatusBadge } from "@/components/shared/StatusBadge";
@@ -86,7 +87,6 @@ export default function DashboardPage() {
   const onboardingCompleted = useAppStore((s) => s.onboardingCompleted);
   const completeOnboarding = useAppStore((s) => s.completeOnboarding);
   const recentItems = useAppStore((s) => s.recentItems);
-  const setAssistantDrawerOpen = useAppStore((s) => s.setAssistantDrawerOpen);
 
   const {
     workspaces,
@@ -409,33 +409,9 @@ export default function DashboardPage() {
       {/* Section 1 — Welcome */}
       <PageHeader
         title={`Welcome back, ${user?.fullName.split(" ")[0] ?? "User"}`}
-        description={`${activeWorkspace?.name ?? "Workspace"} · ${todayLabel} — Start inside a project or pick a task below.`}
+        description={`${activeWorkspace?.name ?? "Workspace"} · ${todayLabel} - Start inside a project or pick a task below.`}
         projectBadge={activeProject ? { id: activeProject.id, name: activeProject.name, color: activeProject.color } : null}
-        secondaryActions={
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => {
-              setAssistantDrawerOpen(true);
-            }}
-          >
-            <Sparkles className="mr-1.5 size-3.5 text-primary" />
-            Ask AI
-          </Button>
-        }
-        primaryAction={
-          canWrite ? (
-            <Button
-              size="sm"
-              onClick={() => {
-                openGlobalCreate("project");
-              }}
-            >
-              <Plus className="mr-1.5 size-4" />
-              New project
-            </Button>
-          ) : null
-        }
+        primaryAction={<GlobalCreateMenu />}
       />
 
       {isBrandNewWorkspace ? (

@@ -16,8 +16,6 @@ import {
   FolderOpen,
   Lightbulb,
   MessageSquare,
-  Play,
-  Rocket,
   Settings,
   Sparkles,
   Users,
@@ -313,15 +311,6 @@ export function PraxiaHelpGuideDialog({
   const activeTask =
     chapterTasks?.find((t) => t.id === selectedTaskId) ?? chapterTasks?.[0];
 
-  const handleStartLearning = () => {
-    setViewMode("chapters");
-    if (chapterIndex === 0) {
-      setChapterIndex(1);
-    } else {
-      setChapterIndex(0);
-    }
-  };
-
   const handleSkipOrClose = () => {
     onOpenChange(false);
   };
@@ -348,48 +337,16 @@ export function PraxiaHelpGuideDialog({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <Button
-              type="button"
-              size="sm"
-              className="h-8 text-xs"
-              onClick={handleStartLearning}
-            >
-              <Play className="mr-1.5 size-3.5" />
-              Start Learning
-            </Button>
-            <Button
-              type="button"
-              variant={viewMode === "try-it" ? "secondary" : "outline"}
-              size="sm"
-              className="h-8 text-xs"
-              onClick={() => {
-                setViewMode((prev) => (prev === "try-it" ? "chapters" : "try-it"));
-              }}
-            >
-              <Rocket className="mr-1.5 size-3.5 text-primary" />
-              Try It Yourself
-            </Button>
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              className="h-8 text-xs text-muted-foreground"
-              onClick={handleSkipOrClose}
-            >
-              Skip Guide
-            </Button>
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              className="size-8"
-              aria-label="Close"
-              onClick={handleSkipOrClose}
-            >
-              <X className="size-4" />
-            </Button>
-          </div>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            className="size-8 shrink-0"
+            aria-label="Close"
+            onClick={handleSkipOrClose}
+          >
+            <X className="size-4" />
+          </Button>
         </div>
 
         {/* 5 Chapter Cards Navigation + Progress Bar */}
