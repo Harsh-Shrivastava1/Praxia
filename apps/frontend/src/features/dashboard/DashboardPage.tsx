@@ -211,46 +211,48 @@ export default function DashboardPage() {
             </Button>
           }
         />
-        <Card className="max-w-lg border-border shadow-none">
-          <CardHeader>
-            <CardTitle className="text-base">Create Your First Workspace</CardTitle>
-            <CardDescription className="text-xs">
-              Every project, uploaded file, dataset, and report stays securely organized inside a workspace.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3 text-xs">
-            <div className="space-y-1">
-              <label className="font-medium">Workspace Name</label>
-              <Input
-                value={newWsName}
-                onChange={(e) => {
-                  setNewWsName(e.target.value);
+        <div className="flex min-h-[calc(100dvh-15rem)] items-center justify-center py-4">
+          <Card className="w-full max-w-lg border-border shadow-none">
+            <CardHeader>
+              <CardTitle className="text-base">Create Your First Workspace</CardTitle>
+              <CardDescription className="text-xs">
+                Every project, uploaded file, dataset, and report stays securely organized inside a workspace.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-3 text-xs">
+              <div className="space-y-1">
+                <label className="font-medium">Workspace Name</label>
+                <Input
+                  value={newWsName}
+                  onChange={(e) => {
+                    setNewWsName(e.target.value);
+                  }}
+                  placeholder="e.g., Acme Operations"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="font-medium">Description</label>
+                <Textarea
+                  rows={2}
+                  value={newWsDesc}
+                  onChange={(e) => {
+                    setNewWsDesc(e.target.value);
+                  }}
+                  placeholder="What will your team track in this workspace?"
+                />
+              </div>
+              <Button
+                size="sm"
+                disabled={!newWsName.trim() || createWorkspaceMutation.isPending}
+                onClick={() => {
+                  createWorkspaceMutation.mutate();
                 }}
-                placeholder="e.g., Acme Operations"
-              />
-            </div>
-            <div className="space-y-1">
-              <label className="font-medium">Description</label>
-              <Textarea
-                rows={2}
-                value={newWsDesc}
-                onChange={(e) => {
-                  setNewWsDesc(e.target.value);
-                }}
-                placeholder="What will your team track in this workspace?"
-              />
-            </div>
-            <Button
-              size="sm"
-              disabled={!newWsName.trim() || createWorkspaceMutation.isPending}
-              onClick={() => {
-                createWorkspaceMutation.mutate();
-              }}
-            >
-              {createWorkspaceMutation.isPending ? "Creating workspace..." : "Create Workspace"}
-            </Button>
-          </CardContent>
-        </Card>
+              >
+                {createWorkspaceMutation.isPending ? "Creating workspace..." : "Create Workspace"}
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
       </div>
     );
   }
