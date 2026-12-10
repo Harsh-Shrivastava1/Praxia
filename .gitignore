@@ -77,7 +77,8 @@ desktop.ini
 
 # Local runtime uploads, storage & databases
 uploads/
-storage/
+/storage/
+/apps/backend/storage/
 .test_storage/
 .test_praxia.db*
 *.db
